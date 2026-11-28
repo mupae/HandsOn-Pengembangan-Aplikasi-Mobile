@@ -16,13 +16,17 @@ suspend fun fetchUserPosts(userId: String): List<String> {
 }
 
 fun main() = runBlocking {
+    val startTime = System.currentTimeMillis()
+
     // TODO 1: Jalankan fetchUserProfile dan fetchUserPosts secara PARALEL dengan async
     // TODO 2: Tunggu kedua hasil dengan await(), lalu tampilkan dengan println
     // TODO 3: Ukur waktu eksekusi (harus mendekati 1000ms, bukan 1800ms)
 
-    val startTime = System.currentTimeMillis()
+    val profile = async { fetchUserProfile("u1") }
+    val posts = async { fetchUserPosts("u1") }
 
-    // Kode kamu di sini...
+    println(profile.await())
+    println(posts.await())
 
     val endTime = System.currentTimeMillis()
     println("Waktu: ${endTime - startTime}ms")
