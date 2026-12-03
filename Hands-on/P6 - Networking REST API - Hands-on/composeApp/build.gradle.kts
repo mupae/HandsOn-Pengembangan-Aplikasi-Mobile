@@ -33,7 +33,7 @@ kotlin {
 
     sourceSets {
         val desktopMain by getting
-        val iosMain by getting
+        val iosMain = findByName("iosMain") ?: create("iosMain")
 
         androidMain.dependencies {
             implementation(compose.preview)
